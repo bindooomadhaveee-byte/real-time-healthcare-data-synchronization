@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthSync — Real-Time Data Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <i class="ti ti-heartbeat top-icon" aria-hidden="true"></i>
+        <h1>HealthSync — Real-Time Data Hub</h1>
+      </div>
+      <div class="top-bar-right">
+        <span class="status-pill"><span class="dot"></span>Live sync active</span>
+        <span id="clock" class="clock-label"></span>
+      </div>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label"><i class="ti ti-users" aria-hidden="true"></i> Active patients</div>
+        <div class="kpi-val" id="kpi-patients">247</div>
+        <div class="kpi-delta delta-up">↑ 3 admitted today</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Active alerts</div>
+        <div class="kpi-val kpi-danger" id="kpi-alerts">8</div>
+        <div class="kpi-delta delta-down">2 critical</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><i class="ti ti-database" aria-hidden="true"></i> Records synced</div>
+        <div class="kpi-val" id="kpi-synced">14,382</div>
+        <div class="kpi-delta delta-up">↑ 99.6% uptime</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label"><i class="ti ti-clock" aria-hidden="true"></i> Sync latency</div>
+        <div class="kpi-val" id="kpi-latency">42ms</div>
+        <div class="kpi-delta delta-neu">avg last 5 min</div>
+      </div>
+    </div>
+
+    <!-- Middle Row -->
+    <div class="two-col">
+
+      <!-- Patient List -->
+      <div class="card">
+        <div class="card-title"><i class="ti ti-user-heart" aria-hidden="true"></i> Patients — ICU Ward</div>
+        <div id="patient-list">
+          <div class="patient-row">
+            <div class="avatar av-blue">RK</div>
+            <div class="patient-info">
+              <div class="patient-name">Ravi Kumar, 61</div>
+              <div class="patient-meta">Room 4A · Cardiac monitoring</div>
+            </div>
+            <span class="badge badge-crit">Critical</span>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-teal">SM</div>
+            <div class="patient-info">
+              <div class="patient-name">Sunita Mehta, 48</div>
+              <div class="patient-meta">Room 4B · Post-op recovery</div>
+            </div>
+            <span class="badge badge-warn">Watch</span>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-pink">AP</div>
+            <div class="patient-info">
+              <div class="patient-name">Amara Patel, 34</div>
+              <div class="patient-meta">Room 3C · Respiratory</div>
+            </div>
+            <span class="badge badge-ok">Stable</span>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-amber">JD</div>
+            <div class="patient-info">
+              <div class="patient-name">James Deka, 72</div>
+              <div class="patient-meta">Room 5A · Neurology</div>
+            </div>
+            <span class="badge badge-warn">Watch</span>
+          </div>
+          <div class="patient-row">
+            <div class="avatar av-purple">LN</div>
+            <div class="patient-info">
+              <div class="patient-name">Latha Nair, 55</div>
+              <div class="patient-meta">Room 2B · Diabetes</div>
+            </div>
+            <span class="badge badge-ok">Stable</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vitals Panel -->
+      <div class="card">
+        <div class="card-title">
+          <i class="ti ti-activity" aria-hidden="true"></i> Vitals — Ravi Kumar
+          <span class="sync-badge"><span class="dot" style="width:5px;height:5px;"></span>live</span>
+        </div>
+        <div class="vitals-grid">
+          <div class="vital-box vital-crit" id="vbox-hr">
+            <div class="vital-key">Heart rate</div>
+            <div class="vital-val"><span id="v-hr">118</span> <span class="vital-unit">bpm</span></div>
+          </div>
+          <div class="vital-box" id="vbox-spo2">
+            <div class="vital-key">SpO₂</div>
+            <div class="vital-val"><span id="v-spo2">96</span><span class="vital-unit">%</span></div>
+          </div>
+          <div class="vital-box vital-warn" id="vbox-bp">
+            <div class="vital-key">Blood pressure</div>
+            <div class="vital-val"><span id="v-bp">148/92</span></div>
+          </div>
+          <div class="vital-box" id="vbox-temp">
+            <div class="vital-key">Temperature</div>
+            <div class="vital-val"><span id="v-temp">37.4</span><span class="vital-unit">°C</span></div>
+          </div>
+          <div class="vital-box" id="vbox-rr">
+            <div class="vital-key">Resp. rate</div>
+            <div class="vital-val"><span id="v-rr">18</span><span class="vital-unit">/min</span></div>
+          </div>
+          <div class="vital-box" id="vbox-glu">
+            <div class="vital-key">Blood glucose</div>
+            <div class="vital-val"><span id="v-glu">110</span><span class="vital-unit">mg/dL</span></div>
+          </div>
+        </div>
+        <div class="chart-area">
+          <canvas id="hrChart" role="img" aria-label="Heart rate trend over 30 seconds for Ravi Kumar">Heart rate trend over last 30 seconds.</canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="two-col">
+
+      <!-- Alerts -->
+      <div class="card">
+        <div class="card-title"><i class="ti ti-bell-ringing" aria-hidden="true"></i> Active alerts</div>
+        <div class="alert-list">
+          <div class="alert-item alert-crit">
+            <i class="ti ti-heart-off alert-icon alert-icon-crit" aria-hidden="true"></i>
+            <div class="alert-body">
+              <div class="alert-title">Tachycardia — Ravi Kumar</div>
+              <div class="alert-sub">HR 118 bpm · Room 4A · Dr. Sharma notified</div>
+              <div class="alert-time">2 min ago</div>
+            </div>
+          </div>
+          <div class="alert-item alert-crit">
+            <i class="ti ti-lungs alert-icon alert-icon-crit" aria-hidden="true"></i>
+            <div class="alert-body">
+              <div class="alert-title">SpO₂ drop — Ananya Roy</div>
+              <div class="alert-sub">88% SpO₂ · Room 1D · Oxygen adjusted</div>
+              <div class="alert-time">5 min ago</div>
+            </div>
+          </div>
+          <div class="alert-item alert-warn">
+            <i class="ti ti-gauge alert-icon alert-icon-warn" aria-hidden="true"></i>
+            <div class="alert-body">
+              <div class="alert-title">Hypertension — Sunita Mehta</div>
+              <div class="alert-sub">BP 148/92 · Room 4B · Monitoring</div>
+              <div class="alert-time">11 min ago</div>
+            </div>
+          </div>
+          <div class="alert-item alert-info">
+            <i class="ti ti-calendar-check alert-icon alert-icon-info" aria-hidden="true"></i>
+            <div class="alert-body">
+              <div class="alert-title">Lab results ready — James Deka</div>
+              <div class="alert-sub">CBC + lipid panel available</div>
+              <div class="alert-time">18 min ago</div>
+            </div>
+          </div>
+          <div class="alert-item alert-ok">
+            <i class="ti ti-check alert-icon alert-icon-ok" aria-hidden="true"></i>
+            <div class="alert-body">
+              <div class="alert-title">Vitals normalized — Latha Nair</div>
+              <div class="alert-sub">Glucose 104 mg/dL · Back within range</div>
+              <div class="alert-time">31 min ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sync Status -->
+      <div class="card">
+        <div class="card-title"><i class="ti ti-refresh" aria-hidden="true"></i> Sync status — all systems</div>
+        <div class="sync-log" id="sync-log">
+          <div class="log-row"><span class="log-dot log-dot-sync"></span><span class="log-msg">EMR ↔ Vitals monitor syncing...</span><span class="log-ts" id="lt1"></span></div>
+          <div class="log-row"><span class="log-dot log-dot-ok"></span><span class="log-msg">Lab system: 14 results pushed</span><span class="log-ts" id="lt2"></span></div>
+          <div class="log-row"><span class="log-dot log-dot-ok"></span><span class="log-msg">Pharmacy orders reconciled</span><span class="log-ts" id="lt3"></span></div>
+          <div class="log-row"><span class="log-dot log-dot-warn"></span><span class="log-msg">Radiology PACS: slight delay</span><span class="log-ts" id="lt4"></span></div>
+          <div class="log-row"><span class="log-dot log-dot-ok"></span><span class="log-msg">EHR backup completed</span><span class="log-ts" id="lt5"></span></div>
+          <div class="log-row"><span class="log-dot log-dot-err"></span><span class="log-msg">Ward 6 device timeout (retry 2/3)</span><span class="log-ts" id="lt6"></span></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label"><span>EMR sync</span><span>98%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:98%;background:#378ADD;"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Lab integration</span><span>100%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%;background:#639922;"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Radiology PACS</span><span id="pacs-pct">74%</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="pacs-bar" style="width:74%;background:#BA7517;"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Device telemetry</span><span>91%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:91%;background:#378ADD;"></div></div>
+        </div>
+
+        <div class="action-row">
+          <button onclick="triggerSync()"><i class="ti ti-refresh" aria-hidden="true"></i> Force sync</button>
+          <button onclick="alert('Navigating to critical patients view...')">View critical</button>
+          <button onclick="alert('Generating health report...')">Health report</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dashboard -->
+
+</body>
+</html>
